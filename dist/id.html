@@ -30,15 +30,15 @@
   <div class="wrap head">
     <a class="brand" href="id.html"><img alt="" src="theme/mark.svg" width="47" height="43"><span>Mini PyCon<b class="city"> Jakarta</b></span></a>
 
-    <nav id="nav" aria-label="Menu">
-<a href="#speakers">Panduan pembicara</a><a href="#venue">Lokasi</a><a href="#faq">FAQ</a>      <a href="kode-etik.html" >Kode Etik</a>
+    <nav id="nav" aria-label="Navigasi utama">
+<a href="#speakers">Panduan pembicara</a><a href="#venue">Lokasi</a><a href="#faq">FAQ</a>      <a href="kode-etik.html">Kode Etik</a>
     </nav>
     <div class="actions">
       <div class="lang" role="group" aria-label="Bahasa">
         <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
 <circle cx="12" cy="12" r="9.7"/><ellipse cx="12" cy="12" rx="4.5" ry="9.7"/><path d="M2.6 12h18.8"/>
 </svg>
-<a class="switch" hreflang="en" lang="en" aria-label="English" href="index.html">EN</a><i aria-hidden="true"></i><span aria-current="true" lang="id">ID</span>
+<a class="switch" hreflang="en" lang="en" aria-label="English" href="index.html">EN</a><i aria-hidden="true"></i><span aria-current="page" lang="id">ID</span>
       </div>
 <button data-open="draft" class="btn yellow small"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
 <rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/>
@@ -67,7 +67,7 @@
 </svg>Info acara</a>
     </div>
   </div>
-  <img class="mascot" src="theme/sanca-monas.webp" alt="Sanca batik hijau keemasan berkacamata tersenyum di depan laptop, dengan latar Monas dan gedung-gedung Jakarta." width="1470" height="1070" fetchpriority="high">
+  <img class="mascot" src="theme/sanca-monas.webp" srcset="theme/sanca-monas-780.webp 780w, theme/sanca-monas-1200.webp 1200w" sizes="(max-width: 460px) 85vw, (max-width: 800px) 390px, 45vw" alt="Sanca batik hijau keemasan berkacamata tersenyum di depan laptop, dengan latar Monas dan gedung-gedung Jakarta." width="1470" height="1070" fetchpriority="high">
 </section>
 <section class="band call" id="speakers">
   <div class="wrap">
@@ -174,14 +174,15 @@
 <path d="M5 5l14 14M19 5 5 19"/>
 </svg></button>
   <h2 id="draftTitle">Draf usulan materi</h2><p>Unduh berkas teks untuk menyimpan usulan materimu. Draf ini tetap di perangkatmu sampai kamu mengirimkannya sendiri.</p>
-  <form id="draftForm">
-    <label>Judul materi<input required type="text" name="subject" maxlength="120" pattern=".*\S.*"></label>
-    <label>Format<select name="format"><option>Lightning Talk</option><option>Short Talk</option><option>Regular Talk</option></select></label>
-    <label>Abstrak dan hasil pembelajaran<textarea required name="summary" rows="3" maxlength="1500"></textarea></label>
-    <label>Sasaran peserta dan prasyarat<input name="audience" maxlength="400"></label>
-    <label>Garis besar materi<textarea name="outline" rows="2" maxlength="2000"></textarea></label>
-    <label>Profil singkat pembicara<textarea name="bio" rows="2" maxlength="800"></textarea></label>
+  <form id="draftForm" data-filename="draf-usulan-materi.txt" data-required-message="Masukkan setidaknya satu karakter selain spasi." data-saved-message="Draf telah diunduh ke perangkat ini. Usulan belum dikirim.">
+    <label>Judul materi<input required type="text" name="subject" maxlength="120" data-label="Judul materi"><small>Maksimal 120 karakter</small></label>
+    <label>Format<select name="format" data-label="Format"><option>Lightning Talk</option><option>Short Talk</option><option>Regular Talk</option></select></label>
+    <label class="draft-wide">Abstrak dan hasil pembelajaran<textarea required name="summary" rows="3" maxlength="1500" data-label="Abstrak dan hasil pembelajaran"></textarea><small>Maksimal 1500 karakter</small></label>
+    <label>Sasaran peserta dan prasyarat<input name="audience" maxlength="400" data-label="Sasaran peserta dan prasyarat"><small>Maksimal 400 karakter</small></label>
+    <label class="draft-wide">Garis besar materi<textarea name="outline" rows="2" maxlength="2000" data-label="Garis besar materi"></textarea><small>Maksimal 2000 karakter</small></label>
+    <label class="draft-wide">Profil singkat pembicara<textarea name="bio" rows="2" maxlength="800" data-label="Profil singkat pembicara"></textarea><small>Maksimal 800 karakter</small></label>
     <button class="btn primary" type="submit">Unduh draf</button>
+    <p id="draftStatus" role="status" aria-live="polite"></p>
   </form>
 </dialog></main>
 <footer>

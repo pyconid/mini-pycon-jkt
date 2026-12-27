@@ -47,6 +47,8 @@ class Page(HTMLParser):
         for attr in ("href", "src"):
             if attr in info:
                 self.urls.append(info[attr])
+        if "srcset" in info:
+            self.urls.extend(candidate.strip().split()[0] for candidate in info["srcset"].split(",") if candidate.strip())
 
 
 def validate(release):

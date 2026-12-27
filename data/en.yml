@@ -1,5 +1,6 @@
 skip: Skip to content
 menu: Menu
+main_navigation: Main navigation
 language: Language
 conduct: Code of Conduct
 register: Registration
@@ -23,6 +24,10 @@ speakers: Speakers
 tool_heading: Your talk proposal
 title: Talk title
 download: Download draft
+draft_filename: talk-proposal.txt
+draft_saved: Your draft was downloaded to this device. It has not been submitted.
+draft_required: Enter at least one non-space character.
+character_limit: "Up to {count} characters"
 venue: Plan your visit
 venue_text: We’ll add directions, step-free access information, and nearby public transport options once the venue is confirmed.
 dates: Date

@@ -1,5 +1,6 @@
 skip: Langsung ke konten
 menu: Menu
+main_navigation: Navigasi utama
 language: Bahasa
 conduct: Kode Etik
 register: Pendaftaran
@@ -23,6 +24,10 @@ speakers: Pembicara
 tool_heading: Draf usulan materi
 title: Judul materi
 download: Unduh draf
+draft_filename: draf-usulan-materi.txt
+draft_saved: Draf telah diunduh ke perangkat ini. Usulan belum dikirim.
+draft_required: Masukkan setidaknya satu karakter selain spasi.
+character_limit: "Maksimal {count} karakter"
 venue: Rencanakan kunjunganmu
 venue_text: Setelah lokasi dikonfirmasi, kami akan menambahkan petunjuk arah, informasi akses tanpa tangga, dan pilihan transportasi umum terdekat.
 dates: Tanggal
