@@ -156,7 +156,7 @@ The `show_program: false` setting removes the agenda from the generated HTML. Th
 ## Before launch
 
 - Confirm event branding, including permission for a new [PyCon name](https://www.python.org/psf/trademarks/pycon/). The name_approved field is a record of your confirmation and does not request approval.
-- Review event details, talk durations, and translations. Confirm the venue and set `venue_confirmed: true` once it is secured. Confirm an organizer, a monitored reporting channel, alternative contact, and on-site arrangements. The two draft policies credit the [PyCon ID 2026 Code of Conduct](https://2026.pycon.id/code-of-conduct) and carry its CC BY 3.0 license. No third-party response team has been assigned.
+- Review event details, talk durations, and translations. Confirm the venue and set `venue_confirmed: true` once it is secured. Confirm an organizer and ensure the reporting email is monitored, staff can receive reports, and conflicts of interest can be handled. A public response-team listing in `conduct_team` is optional. The two draft policies credit the [PyCon ID 2026 Code of Conduct](https://2026.pycon.id/code-of-conduct) and carry its CC BY 3.0 license.
 - Review the draft labels and set draft to false when ready. Noindex alone does not restrict access. Run `make release-check` to check for missing fields, including an attendee registration URL. This optional editorial checklist does not guarantee grant eligibility.
 - For the [PSF conference grant](https://www.python.org/psf/grants/), prepare an attendance estimate, an itemized budget, sponsor information, any previous reports, a public call for proposals or schedule, a registration page, and a published incident-reporting route.
 

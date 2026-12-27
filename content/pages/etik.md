@@ -24,7 +24,7 @@ Panitia dapat memberi peringatan, membatasi interaksi, atau mengeluarkan pelangg
 
 ## Melaporkan insiden
 
-Jika mengalami atau menyaksikan pelanggaran, temui panitia di meja informasi dan mintalah berbicara secara pribadi. Panitia dapat mendampingi, membantumu menuju tempat aman, atau menghubungi petugas keamanan maupun pihak berwenang. Dalam keadaan berbahaya, utamakan bantuan darurat.
+Jika mengalami atau menyaksikan pelanggaran, hubungi panitia acara dan mintalah berbicara secara pribadi, atau gunakan email pelaporan di atas. Untuk email, kamu dapat memakai subjek “Laporan Kode Etik” agar tim lebih mudah mengenalinya. Panitia dapat mendampingi, membantumu menuju tempat aman, atau menghubungi petugas keamanan maupun pihak berwenang. Dalam keadaan berbahaya, utamakan bantuan darurat.
 
 Ceritakan kejadian, waktu, lokasi, dan cara aman untuk menghubungimu sejauh kamu merasa nyaman. Kamu tidak perlu menghadapi pihak yang dilaporkan atau mengumpulkan bukti lebih dahulu.
 

@@ -107,7 +107,7 @@ def validate(release):
         check(bool(event["registration_url"].strip()), "Provide a public attendee registration URL.")
         if "pycon" in event["name"].lower():
             check(event["name_approved"], "Confirm permission to use the proposed PyCon name.")
-        for field in ("contact_email", "conduct_email", "conduct_team", "organizer"):
+        for field in ("contact_email", "conduct_email", "organizer"):
             check(event[field], f"Unconfirmed field: {field}")
         for field in ("date", "venue"):
             check(all(event[field][code] for code in ("en","id")), f"Unconfirmed field: {field}")
