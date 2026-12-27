@@ -73,6 +73,8 @@ def validate(release):
     for name, page in pages.items():
         check(page.lang == expected.get(name), f"Wrong language in {name}")
         check(event["draft"] == page.noindex, f"Indexing flag in {name}")
+        if event.get("contact_email"):
+            check("mailto:" + event["contact_email"] in page.urls, f"Missing organizer contact in {name}")
         if name in ("index.html", "id.html"):
             body = (out / name).read_text(encoding="utf-8")
             if event.get("sponsor_email"):
