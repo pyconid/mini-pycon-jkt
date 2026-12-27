@@ -15,8 +15,12 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
+document.addEventListener('focusin', event => {
+  if (!nav.contains(event.target) && !menu.contains(event.target)) showNav(false);
+});
 const langLink = document.querySelector('.switch');
 function keepSection() {
+  if (!langLink) return;
   const url = new URL(langLink.href);
   url.hash = location.hash;
   langLink.href = url.href;
