@@ -111,7 +111,7 @@
       {% if EVENT.maps_url %}<a class="btn white small" href="{{ EVENT.maps_url }}">{{ t.map }}</a>{% endif %}
     </div>
     <dl>
-      <div><dt>{{ icon('location') }} {{ t.city }}</dt><dd>{{ EVENT.region }}</dd></div>
+      <div><dt>{{ icon('location') }} {{ t.city }}</dt><dd>{{ EVENT.city[lang] }}</dd></div>
       <div><dt>{{ icon('calendar') }} {{ t.dates }}</dt><dd>{{ EVENT.date[lang] or t.pending }}</dd></div>
       <div><dt>{{ icon('location') }} {{ t.location }}</dt><dd>{{ EVENT.venue[lang] or t.pending }}</dd></div>
       {% if EVENT.registration_url or EVENT.show_program %}<div><dt>{{ icon('ticket') }} {{ t.register }}</dt><dd><button data-open="register" class="textlink">{{ t.reg_open if EVENT.registration_url else t.closed }}</button></dd></div>{% endif %}

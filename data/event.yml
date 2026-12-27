@@ -1,6 +1,7 @@
 # Proposed edition. Do not switch to public mode until these details are verified.
 name: Mini PyCon
 region: Jakarta
+city: { en: "South Jakarta", id: "Jakarta Selatan" }
 show_program: false
 year: 2027
 draft: true
