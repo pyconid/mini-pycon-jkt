@@ -686,7 +686,7 @@ textarea {
   resize: vertical;
 }
 .policy {
-  max-width: 770px;
+  max-width: 55ch;
   padding-block: 5rem;
 }
 .policy h1 {
