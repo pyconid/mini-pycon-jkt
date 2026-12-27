@@ -29,6 +29,7 @@ share/python-wheels/
 MANIFEST
 
 # Virtual environments
+node_modules/
 .venv/
 venv/
 env/

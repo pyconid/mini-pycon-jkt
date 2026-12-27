@@ -24,7 +24,7 @@ Organizers may issue a warning, restrict contact, or remove someone from a sessi
 
 ## Reporting an incident
 
-If you experience or witness a problem, approach an organizer at the welcome desk and ask to speak privately. Staff can help you find a safe place, arrange an escort, or reach venue security or local authorities. In immediate danger, seek emergency assistance first.
+If you experience or witness a problem, contact a member of the event staff and ask to speak privately, or use the reporting email above. For an email, you can use the subject “Code of Conduct report” to help the team identify it. Staff can help you find a safe place, arrange an escort, or reach venue security or local authorities. In immediate danger, seek emergency assistance first.
 
 Tell us what happened, where and when, and how we can reach you safely. Share only what you feel comfortable sharing. You do not need to confront someone or gather evidence first.
 

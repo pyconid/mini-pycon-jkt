@@ -44,15 +44,15 @@
 <header>
   <div class="wrap head">
     {{ logo() }}
-    <nav id="nav" aria-label="{{ t.menu }}">
+    <nav id="nav" aria-label="{{ t.main_navigation }}">
       {% for anchor in sections %}<a href="{{ prefix }}#{{ anchor }}">{{ t.links[anchor] }}</a>{% endfor %}
-      <a href="{{ coc }}" {{ 'aria-current=page' if not ishome else '' }}>{{ t.conduct }}</a>
+      <a href="{{ coc }}"{% if not ishome %} aria-current="page"{% endif %}>{{ t.conduct }}</a>
     </nav>
     <div class="actions">
       <div class="lang" role="group" aria-label="{{ t.language }}">
         {{ icon("globe") }}
         {% for code, label in [('en','English'),('id','Bahasa Indonesia')] %}
-        {% if lang == code %}<span aria-current="true" lang="{{ code }}">{{ code|upper }}</span>
+        {% if lang == code %}<span aria-current="page" lang="{{ code }}">{{ code|upper }}</span>
         {% else %}<a class="switch" hreflang="{{ code }}" lang="{{ code }}" aria-label="{{ label }}" href="{{ ('index.html' if ishome else 'code-of-conduct.html') if code == 'en' else ('id.html' if ishome else 'kode-etik.html') }}">{{ code|upper }}</a>{% endif %}
         {% if loop.first %}<i aria-hidden="true"></i>{% endif %}
         {% endfor %}
@@ -71,7 +71,7 @@
     {{ logo() }}
     <span>{% if EVENT.draft %}{{ t.draft_footer }}{% else %}{{ EVENT.region }} · {{ EVENT.year }}{% endif %}</span>
     {% if EVENT.organizer %}<span>{{ t.organizer }} {{ EVENT.organizer }}</span>{% endif %}
-    {% if EVENT.contact_email %}<a href="mailto:{{ EVENT.contact_email }}">{{ t.contact }}</a>{% endif %}
+    {% if EVENT.contact_email %}<a href="mailto:{{ EVENT.contact_email }}">{{ t.contact }}{% if EVENT.contact_name %} · {{ EVENT.contact_name }}{% endif %}</a>{% endif %}
     <a href="{{ coc }}">{{ t.conduct }}</a>
   </div>
 </footer>

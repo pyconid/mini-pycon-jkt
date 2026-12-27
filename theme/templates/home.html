@@ -6,7 +6,7 @@
       <span class="flag" aria-hidden="true"></span>
       <span>{{ ('Edisi ' ~ EVENT.year) if ind else (EVENT.year ~ ' edition') }}</span>
       <span class="sep"></span>
-      <span>{{ t.planning if EVENT.draft else EVENT.date[lang] }}</span>
+      <span>{{ EVENT.date[lang] or t.planning }}</span>
     </div>
     <h1>{{ EVENT.name }}<br><span>{{ EVENT.region }}<svg viewBox="0 0 320 25" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--gold)" d="M2 19Q94-7 302 5Q320 7 317 13Q314 18 291 16Q166 7 10 25Q-1 25 2 19"/></svg></span></h1>
     <div class="summary">{{ page.content|safe }}</div>
@@ -16,7 +16,7 @@
       <a href="#venue" class="btn white">{{ icon('location') }}{{ t.info }}</a>
     </div>
   </div>
-  <img class="mascot" src="theme/sanca-monas.webp" alt="{{ t.alt }}" width="1470" height="1070" fetchpriority="high">
+  <img class="mascot" src="theme/sanca-monas.webp" srcset="theme/sanca-monas-780.webp 780w, theme/sanca-monas-1200.webp 1200w" sizes="(max-width: 460px) 85vw, (max-width: 800px) 390px, 45vw" alt="{{ t.alt }}" width="1470" height="1070" fetchpriority="high">
 </section>
 {% if EVENT.show_program %}
 <section id="program" class="band">
@@ -81,6 +81,7 @@
       </div>
       <div class="proposal-box">
         <div class="proposal-head"><span class="proposal-mark">{{ icon("mic") }}</span>{{ t.speaker_heading }}</div>
+        {% if EVENT.cfp_opens[lang] %}<p>{{ t.cfp_opens }} · <strong>{{ EVENT.cfp_opens[lang] }}</strong></p>{% endif %}
         {% if EVENT.cfp_deadline[lang] %}<p>{{ t.deadline }} · <strong>{{ EVENT.cfp_deadline[lang] }}</strong></p>{% endif %}
         {% if EVENT.cfp_url %}<a href="{{ EVENT.cfp_url }}" class="btn primary">{{ t.cfp }}</a>
         {% else %}<p>{{ t.cfp_pending }}</p>{% endif %}
@@ -99,7 +100,8 @@
   <h2>{{ t.sponsors if EVENT.sponsors else t.support }}</h2>
   {% if EVENT.sponsors %}{% for sponsor in EVENT.sponsors %}<a class="textlink" href="{{ sponsor.url }}">{{ sponsor.name }}</a>{% endfor %}
   {% else %}<p>{{ t.support_text }}</p>{% endif %}
-  {% if EVENT.contact_email %}<a class="btn white small" href="mailto:{{ EVENT.contact_email }}">{{ t.contact }}</a>{% endif %}
+  {% if EVENT.sponsor_email %}<a class="btn white small" href="mailto:{{ EVENT.sponsor_email }}">{{ t.sponsor_contact }}</a>
+  {% elif EVENT.contact_email %}<a class="btn white small" href="mailto:{{ EVENT.contact_email }}">{{ t.contact }}</a>{% endif %}
 </section>
 <section id="venue">
   <div class="wrap split">
@@ -109,7 +111,7 @@
       {% if EVENT.maps_url %}<a class="btn white small" href="{{ EVENT.maps_url }}">{{ t.map }}</a>{% endif %}
     </div>
     <dl>
-      <div><dt>{{ icon('location') }} {{ t.city }}</dt><dd>{{ EVENT.region }}</dd></div>
+      <div><dt>{{ icon('location') }} {{ t.city }}</dt><dd>{{ EVENT.city[lang] }}</dd></div>
       <div><dt>{{ icon('calendar') }} {{ t.dates }}</dt><dd>{{ EVENT.date[lang] or t.pending }}</dd></div>
       <div><dt>{{ icon('location') }} {{ t.location }}</dt><dd>{{ EVENT.venue[lang] or t.pending }}</dd></div>
       {% if EVENT.registration_url or EVENT.show_program %}<div><dt>{{ icon('ticket') }} {{ t.register }}</dt><dd><button data-open="register" class="textlink">{{ t.reg_open if EVENT.registration_url else t.closed }}</button></dd></div>{% endif %}
@@ -125,14 +127,15 @@
 {% if not EVENT.show_program or EVENT.cfp_url %}<dialog id="draft" aria-labelledby="draftTitle">
   <button class="plain shut" data-close aria-label="{{ t.close }}">{{ icon('close') }}</button>
   <h2 id="draftTitle">{{ t.tool_heading }}</h2><p>{{ t.tool_description }}</p>
-  <form id="draftForm">
-    <label>{{ t.title }}<input required type="text" name="subject" maxlength="120" pattern=".*\S.*"></label>
-    <label>{{ t.format }}<select name="format">{% for name, duration, desc in t.formats %}<option>{{ name }}</option>{% endfor %}</select></label>
-    <label>{{ t.abstract }}<textarea required name="summary" rows="3" maxlength="1500"></textarea></label>
-    <label>{{ t.audience }}<input name="audience" maxlength="400"></label>
-    <label>{{ t.outline }}<textarea name="outline" rows="2" maxlength="2000"></textarea></label>
-    <label>{{ t.bio }}<textarea name="bio" rows="2" maxlength="800"></textarea></label>
+  <form id="draftForm" data-filename="{{ t.draft_filename }}" data-required-message="{{ t.draft_required }}" data-saved-message="{{ t.draft_saved }}">
+    <label>{{ t.title }}<input required type="text" name="subject" maxlength="120" data-label="{{ t.title }}"><small>{{ t.character_limit | replace('{count}', '120') }}</small></label>
+    <label>{{ t.format }}<select name="format" data-label="{{ t.format }}">{% for name, duration, desc in t.formats %}<option>{{ name }}</option>{% endfor %}</select></label>
+    <label class="draft-wide">{{ t.abstract }}<textarea required name="summary" rows="3" maxlength="1500" data-label="{{ t.abstract }}"></textarea><small>{{ t.character_limit | replace('{count}', '1500') }}</small></label>
+    <label>{{ t.audience }}<input name="audience" maxlength="400" data-label="{{ t.audience }}"><small>{{ t.character_limit | replace('{count}', '400') }}</small></label>
+    <label class="draft-wide">{{ t.outline }}<textarea name="outline" rows="2" maxlength="2000" data-label="{{ t.outline }}"></textarea><small>{{ t.character_limit | replace('{count}', '2000') }}</small></label>
+    <label class="draft-wide">{{ t.bio }}<textarea name="bio" rows="2" maxlength="800" data-label="{{ t.bio }}"></textarea><small>{{ t.character_limit | replace('{count}', '800') }}</small></label>
     <button class="btn primary" type="submit">{{ t.download }}</button>
+    <p id="draftStatus" role="status" aria-live="polite"></p>
   </form>
 </dialog>{% endif %}
 {% endblock %}
