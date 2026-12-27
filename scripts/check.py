@@ -104,12 +104,14 @@ def validate(release):
         check((out / "theme" / file).is_file(), f"Missing asset {file}")
     if release:
         check(not event["draft"], "The site still has draft status.")
+        check(bool(event["registration_url"].strip()), "Provide a public attendee registration URL.")
         if "pycon" in event["name"].lower():
             check(event["name_approved"], "Confirm permission to use the proposed PyCon name.")
         for field in ("contact_email", "conduct_email", "conduct_team", "organizer"):
             check(event[field], f"Unconfirmed field: {field}")
         for field in ("date", "venue"):
             check(all(event[field][code] for code in ("en","id")), f"Unconfirmed field: {field}")
+        check(event.get("venue_confirmed", False), "Confirm the venue before release.")
         check(event["speakers"] or event["cfp_url"] or os.getenv("CFP_URL"), "Provide a program with confirmed speakers or a live CFP.")
     if errors:
         sys.exit("\n".join(errors))

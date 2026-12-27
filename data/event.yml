@@ -20,6 +20,7 @@ venue:
     en: "Jakarta Future Community Space (planned)",
     id: "Jakarta Future Community Space (direncanakan)",
   }
+venue_confirmed: false
 maps_url: ""
 zone: WIB
 # Add only agreed sponsors. Example entry: {name: Example, url: "https://example.org"}
