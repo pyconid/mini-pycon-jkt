@@ -174,14 +174,15 @@
 <path d="M5 5l14 14M19 5 5 19"/>
 </svg></button>
   <h2 id="draftTitle">Draf usulan materi</h2><p>Unduh berkas teks untuk menyimpan usulan materimu. Draf ini tetap di perangkatmu sampai kamu mengirimkannya sendiri.</p>
-  <form id="draftForm">
-    <label>Judul materi<input required type="text" name="subject" maxlength="120" pattern=".*\S.*"></label>
-    <label>Format<select name="format"><option>Lightning Talk</option><option>Short Talk</option><option>Regular Talk</option></select></label>
-    <label>Abstrak dan hasil pembelajaran<textarea required name="summary" rows="3" maxlength="1500"></textarea></label>
-    <label>Sasaran peserta dan prasyarat<input name="audience" maxlength="400"></label>
-    <label>Garis besar materi<textarea name="outline" rows="2" maxlength="2000"></textarea></label>
-    <label>Profil singkat pembicara<textarea name="bio" rows="2" maxlength="800"></textarea></label>
+  <form id="draftForm" data-filename="draf-usulan-materi.txt" data-required-message="Masukkan setidaknya satu karakter selain spasi." data-saved-message="Draf telah diunduh ke perangkat ini. Usulan belum dikirim.">
+    <label>Judul materi<input required type="text" name="subject" maxlength="120" data-label="Judul materi"><small>Maksimal 120 karakter</small></label>
+    <label>Format<select name="format" data-label="Format"><option>Lightning Talk</option><option>Short Talk</option><option>Regular Talk</option></select></label>
+    <label class="draft-wide">Abstrak dan hasil pembelajaran<textarea required name="summary" rows="3" maxlength="1500" data-label="Abstrak dan hasil pembelajaran"></textarea><small>Maksimal 1500 karakter</small></label>
+    <label>Sasaran peserta dan prasyarat<input name="audience" maxlength="400" data-label="Sasaran peserta dan prasyarat"><small>Maksimal 400 karakter</small></label>
+    <label class="draft-wide">Garis besar materi<textarea name="outline" rows="2" maxlength="2000" data-label="Garis besar materi"></textarea><small>Maksimal 2000 karakter</small></label>
+    <label class="draft-wide">Profil singkat pembicara<textarea name="bio" rows="2" maxlength="800" data-label="Profil singkat pembicara"></textarea><small>Maksimal 800 karakter</small></label>
     <button class="btn primary" type="submit">Unduh draf</button>
+    <p id="draftStatus" role="status" aria-live="polite"></p>
   </form>
 </dialog></main>
 <footer>

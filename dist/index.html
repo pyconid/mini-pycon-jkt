@@ -174,14 +174,15 @@
 <path d="M5 5l14 14M19 5 5 19"/>
 </svg></button>
   <h2 id="draftTitle">Your talk proposal</h2><p>Download a text file to save your proposal locally. Your draft stays on this device until you submit it separately.</p>
-  <form id="draftForm">
-    <label>Talk title<input required type="text" name="subject" maxlength="120" pattern=".*\S.*"></label>
-    <label>Format<select name="format"><option>Lightning Talk</option><option>Short Talk</option><option>Regular Talk</option></select></label>
-    <label>Abstract and learning outcomes<textarea required name="summary" rows="3" maxlength="1500"></textarea></label>
-    <label>Audience and prerequisites<input name="audience" maxlength="400"></label>
-    <label>Session outline<textarea name="outline" rows="2" maxlength="2000"></textarea></label>
-    <label>Short speaker bio<textarea name="bio" rows="2" maxlength="800"></textarea></label>
+  <form id="draftForm" data-filename="talk-proposal.txt" data-required-message="Enter at least one non-space character." data-saved-message="Your draft was downloaded to this device. It has not been submitted.">
+    <label>Talk title<input required type="text" name="subject" maxlength="120" data-label="Talk title"><small>Up to 120 characters</small></label>
+    <label>Format<select name="format" data-label="Format"><option>Lightning Talk</option><option>Short Talk</option><option>Regular Talk</option></select></label>
+    <label class="draft-wide">Abstract and learning outcomes<textarea required name="summary" rows="3" maxlength="1500" data-label="Abstract and learning outcomes"></textarea><small>Up to 1500 characters</small></label>
+    <label>Audience and prerequisites<input name="audience" maxlength="400" data-label="Audience and prerequisites"><small>Up to 400 characters</small></label>
+    <label class="draft-wide">Session outline<textarea name="outline" rows="2" maxlength="2000" data-label="Session outline"></textarea><small>Up to 2000 characters</small></label>
+    <label class="draft-wide">Short speaker bio<textarea name="bio" rows="2" maxlength="800" data-label="Short speaker bio"></textarea><small>Up to 800 characters</small></label>
     <button class="btn primary" type="submit">Download draft</button>
+    <p id="draftStatus" role="status" aria-live="polite"></p>
   </form>
 </dialog></main>
 <footer>
