@@ -71,7 +71,7 @@
     {{ logo() }}
     <span>{% if EVENT.draft %}{{ t.draft_footer }}{% else %}{{ EVENT.region }} · {{ EVENT.year }}{% endif %}</span>
     {% if EVENT.organizer %}<span>{{ t.organizer }} {{ EVENT.organizer }}</span>{% endif %}
-    {% if EVENT.contact_email %}<a href="mailto:{{ EVENT.contact_email }}">{{ t.contact }}{% if EVENT.contact_name %} · {{ EVENT.contact_name }}{% endif %}</a>{% endif %}
+    {% if EVENT.contact_email %}<a href="mailto:{{ EVENT.contact_email }}">{{ t.contact }}</a>{% endif %}
     <a href="{{ coc }}">{{ t.conduct }}</a>
   </div>
 </footer>
