@@ -100,7 +100,8 @@
   <h2>{{ t.sponsors if EVENT.sponsors else t.support }}</h2>
   {% if EVENT.sponsors %}{% for sponsor in EVENT.sponsors %}<a class="textlink" href="{{ sponsor.url }}">{{ sponsor.name }}</a>{% endfor %}
   {% else %}<p>{{ t.support_text }}</p>{% endif %}
-  {% if EVENT.contact_email %}<a class="btn white small" href="mailto:{{ EVENT.contact_email }}">{{ t.contact }}</a>{% endif %}
+  {% if EVENT.sponsor_email %}<a class="btn white small" href="mailto:{{ EVENT.sponsor_email }}">{{ t.sponsor_contact }}</a>
+  {% elif EVENT.contact_email %}<a class="btn white small" href="mailto:{{ EVENT.contact_email }}">{{ t.contact }}</a>{% endif %}
 </section>
 <section id="venue">
   <div class="wrap split">

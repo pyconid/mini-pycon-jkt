@@ -75,6 +75,8 @@ def validate(release):
         check(event["draft"] == page.noindex, f"Indexing flag in {name}")
         if name in ("index.html", "id.html"):
             body = (out / name).read_text(encoding="utf-8")
+            if event.get("sponsor_email"):
+                check("mailto:" + event["sponsor_email"] in page.urls, f"Missing sponsor contact in {name}")
             if event["show_program"]:
                 check(page.sessions == [s["key"] for s in agenda], f"Stale agenda in {name}")
             else:

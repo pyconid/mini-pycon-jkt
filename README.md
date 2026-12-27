@@ -151,7 +151,7 @@ With no URL, visitors can download a draft text file locally. Nothing is submitt
 | theme/templates             | Pelican templates for the homepage, policy, navigation and icons               |
 | theme/static                | Plus Jakarta Sans, mascot, styles and scripts                                  |
 
-The `show_program: false` setting removes the agenda from the generated HTML. The source example is private planning material. Before setting it to true, replace the sample agenda, update the homepage invitation and FAQ, and add confirmed speaker profiles. Set `registration_url` only when attendance registration is available. This setting is separate from the speaker call. The sponsor band below the call for speakers shows the support message until `sponsors` contains confirmed entries.
+The `show_program: false` setting removes the agenda from the generated HTML. The source example is private planning material. Before setting it to true, replace the sample agenda, update the homepage invitation and FAQ, and add confirmed speaker profiles. Set `registration_url` only when attendance registration is available. This setting is separate from the speaker call. The sponsor band below the call for speakers shows the support message until `sponsors` contains confirmed entries, and uses `sponsor_email` for sponsorship inquiries.
 
 ## Before launch
 
