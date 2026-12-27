@@ -2,7 +2,7 @@
 
 Static bilingual website (English and Bahasa Indonesia) for **Mini PyCon Jakarta**, built with [Pelican](https://getpelican.com/), structured YAML data, and Markdown—requiring no backend or database. It features a custom Betawi-inspired theme, Call for Speakers guidance with an offline local proposal drafter, Code of Conduct pages, automated HTML/asset validation, and static deployment via GitHub Pages (GitHub Actions) or Docker.
 
-> **2027 event:** Mini PyCon Jakarta is scheduled for **10 July 2027**, with **Jakarta Future Community Space** as the planned venue. The [call for speakers](https://sessionize.com/mini-pyconid-jakarta-2027/) runs from **8 March to 22 May 2027**. The program, attendee registration, and incident mailbox are not yet available; the event site remains in draft until outstanding details are confirmed.
+> **2027 event:** Mini PyCon Jakarta is scheduled for **10 July 2027**, with **Jakarta Future Community Space** as the planned venue. The [call for speakers](https://sessionize.com/mini-pyconid-jakarta-2027/) runs from **8 March to 22 May 2027**. The program and attendee registration are not yet available; the event site remains in draft until outstanding details are confirmed.
 
 ## Run the application
 
@@ -134,7 +134,7 @@ cd ../jakarta-site
 ## Connect the call for speakers
 
 1. Host or configure your external proposal submission form separately. Its runtime, database, email settings, and secrets belong outside this static website.
-2. Confirm the session types (**Lightning Talk**, **Short Talk**, and **Regular Talk**), durations, opening and closing times, and accepted languages. If the confirmed durations differ from the draft cards, update both `data/en.yml` and `data/id.yml`.
+2. The confirmed formats are **Lightning Talk** (3 minutes), **Short Talk** (10 minutes), and **Regular Talk** (25 minutes). If these change, update both `data/en.yml` and `data/id.yml`; confirm the opening and closing times and accepted languages before submissions open.
 3. Copy the public submission URL into `cfp_url` in `data/event.yml`, or supply `CFP_URL` to the build (the environment variable overrides the file). Use a public HTTPS link without query tokens, fragments, or credentials.
 4. Update `cfp_opens` and `cfp_deadline` in both languages if the dates change. Rebuild the site with `make check` and check the link as a signed-out visitor. Remove the link after closing submissions and update the status copy.
 
@@ -156,7 +156,7 @@ The `show_program: false` setting removes the agenda from the generated HTML. Th
 ## Before launch
 
 - Confirm event branding, including permission for a new [PyCon name](https://www.python.org/psf/trademarks/pycon/). The name_approved field is a record of your confirmation and does not request approval.
-- Review event details, talk durations, and translations. Confirm the venue and set `venue_confirmed: true` once it is secured. Confirm an organizer and ensure the reporting email is monitored, staff can receive reports, and conflicts of interest can be handled. A public response-team listing in `conduct_team` is optional. The two draft policies credit the [PyCon ID 2026 Code of Conduct](https://2026.pycon.id/code-of-conduct) and carry its CC BY 3.0 license.
+- Review event details and translations. Confirm the venue and set `venue_confirmed: true` once it is secured. Confirm an organizer and ensure the reporting email is monitored, staff can receive reports, and conflicts of interest can be handled. A public response-team listing in `conduct_team` is optional. The two draft policies credit the [PyCon ID 2026 Code of Conduct](https://2026.pycon.id/code-of-conduct) and carry its CC BY 3.0 license.
 - Review the draft labels and set draft to false when ready. Noindex alone does not restrict access. Run `make release-check` to check for missing fields, including an attendee registration URL. This optional editorial checklist does not guarantee grant eligibility.
 - For the [PSF conference grant](https://www.python.org/psf/grants/), prepare an attendance estimate, an itemized budget, sponsor information, any previous reports, a public call for proposals or schedule, a registration page, and a published incident-reporting route.
 
