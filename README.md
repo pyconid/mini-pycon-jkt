@@ -2,7 +2,7 @@
 
 Static bilingual website (English and Bahasa Indonesia) for **Mini PyCon Jakarta**, built with [Pelican](https://getpelican.com/), structured YAML data, and Markdown—requiring no backend or database. It features a custom Betawi-inspired theme, Call for Speakers guidance with an offline local proposal drafter, Code of Conduct pages, automated HTML/asset validation, and static deployment via GitHub Pages (GitHub Actions) or Docker.
 
-> **Current status (draft):** Working edition `2027` in Call for Speakers mode, showing **Lightning Talk** (7 minutes), **Short Talk** (15 minutes), and **Regular Talk** (30 minutes) in both languages. Talk durations, submission deadline, program, attendee registration, and incident mailbox are not yet live and should be confirmed before launch.
+> **2027 event:** Mini PyCon Jakarta is scheduled for **10 July 2027**, with **Jakarta Future Community Space** as the planned venue. The [call for speakers](https://sessionize.com/mini-pyconid-jakarta-2027/) runs from **8 March to 22 May 2027**. The program, attendee registration, and incident mailbox are not yet available; the event site remains in draft until outstanding details are confirmed.
 
 ## Run the application
 
@@ -136,7 +136,7 @@ cd ../jakarta-site
 1. Host or configure your external proposal submission form separately. Its runtime, database, email settings, and secrets belong outside this static website.
 2. Confirm the session types (**Lightning Talk**, **Short Talk**, and **Regular Talk**), durations, opening and closing times, and accepted languages. If the confirmed durations differ from the draft cards, update both `data/en.yml` and `data/id.yml`.
 3. Copy the public submission URL into `cfp_url` in `data/event.yml`, or supply `CFP_URL` to the build (the environment variable overrides the file). Use a public HTTPS link without query tokens, fragments, or credentials.
-4. Set `cfp_deadline` in both languages when confirmed. Rebuild the site with `make check` and check the link as a signed-out visitor. Remove the link after closing submissions and update the status copy.
+4. Update `cfp_opens` and `cfp_deadline` in both languages if the dates change. Rebuild the site with `make check` and check the link as a signed-out visitor. Remove the link after closing submissions and update the status copy.
 
 With no URL, visitors can download a draft text file locally. Nothing is submitted. With a URL, the header and Call for Speakers section link to the public submission page. Speakers copy their saved text into that page and submit it there. The static site never collects proposal data.
 

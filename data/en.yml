@@ -37,7 +37,7 @@ contact: Contact the organizers
 faq_title: Frequently asked questions
 close: Close
 closed: Registration isn’t open yet
-register_info: The date, venue, and ticket details are still being arranged. The registration link will appear here once they’re confirmed.
+register_info: Venue and ticket details are still being arranged. The registration link will appear here once they’re confirmed.
 reg_open: Register for the conference
 reg_link: Continue to registration
 back: Back to program
@@ -67,6 +67,7 @@ guidance:
 cfp_pending: The proposal submission page is coming soon. You can prepare a draft now and submit it when the link is available.
 cfp: Submit a proposal
 deadline: Submission deadline
+cfp_opens: Submissions open
 draft_talk: Draft a talk
 tool_description: "Download a text file to save your proposal locally. Your draft stays on this device until you submit it separately."
 format: Format
