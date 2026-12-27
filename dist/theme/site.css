@@ -147,6 +147,7 @@ p {
   background: #fff;
 }
 .btn.small {
+  flex-shrink: 0;
   min-width: 44px;
   min-height: 44px;
   font-size: 0.94rem;
@@ -339,13 +340,15 @@ h1 span svg {
 }
 .hero + .band {
   position: relative;
+  padding-top: clamp(3.4rem, 4.9vw, 4.4rem);
 }
 .hero + .band::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 20px;
+  height: 30px;
   background: url(gigi-balang.svg) repeat-x top center;
+  background-size: 36px 30px;
   pointer-events: none;
 }
 .band {
@@ -613,17 +616,25 @@ dl > div:last-child {
   border-bottom: 1.5px solid var(--ink);
 }
 .sponsors {
-  gap: 2rem;
+  gap: 1.5rem 2rem;
   padding-block: 3.1rem;
   border-top: var(--rule);
   justify-content: space-between;
+  flex-wrap: wrap;
 }
 .sponsors h2 {
   font-size: 2rem;
+  flex-shrink: 0;
 }
 .sponsors p {
   margin: 0;
   max-width: 38rem;
+  flex: 1 1 auto;
+  min-width: min(100%, 16rem);
+}
+.sponsors .btn {
+  flex-shrink: 0;
+  max-width: 100%;
 }
 footer {
   background: var(--ink);
@@ -1191,9 +1202,12 @@ select {
   .band {
     padding-top: 2.7rem;
   }
+  .hero + .band {
+    padding-top: 3.2rem;
+  }
   .hero + .band::before {
-    background-size: 25.6px 16px;
-    height: 16px;
+    background-size: 30px 25px;
+    height: 25px;
   }
   h2 {
     font-size: clamp(1.65rem, 7.25vw, 2.2rem);
