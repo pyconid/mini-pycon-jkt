@@ -1,20 +1,29 @@
 # Proposed edition. Do not switch to public mode until these details are verified.
 name: Mini PyCon
 region: Jakarta
+city: { en: "South Jakarta", id: "Jakarta Selatan" }
 show_program: false
 year: 2027
 draft: true
 name_approved: false
 registration_url: ""
-cfp_url: ""  # Public HTTPS CFP submission URL, e.g. https://cfp.example.org/mini-pycon-jakarta
-cfp_deadline: {en: "", id: ""}
-contact_email: ""
-conduct_email: ""
+cfp_url: "https://sessionize.com/mini-pyconid-jakarta-2027/"
+cfp_opens: { en: "8 March 2027", id: "8 Maret 2027" }
+cfp_deadline: { en: "22 May 2027", id: "22 Mei 2027" }
+contact_name: "Adi Ginting"
+contact_email: "adipginting@python.or.id"
+sponsor_email: "pycon-sponsor@python.or.id"
+conduct_email: "pycon-coc@python.or.id"
 conduct_team: ""
 organizer: ""
 # Leave blank until confirmed. Both languages use the same structure.
-date: {en: "", id: ""}
-venue: {en: "", id: ""}
+date: { en: "10 July 2027", id: "10 Juli 2027" }
+venue:
+  {
+    en: "Jakarta Future Community Space (planned)",
+    id: "Jakarta Future Community Space (direncanakan)",
+  }
+venue_confirmed: false
 maps_url: ""
 zone: WIB
 # Add only agreed sponsors. Example entry: {name: Example, url: "https://example.org"}

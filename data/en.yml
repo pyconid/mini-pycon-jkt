@@ -38,15 +38,16 @@ organizer: Organized by
 sponsors: Sponsors
 support: Support the event
 support_text: We welcome help with space, meals, and accessibility. Confirmed sponsors will be listed here.
+sponsor_contact: Ask about sponsorship
 contact: Contact the organizers
 faq_title: Frequently asked questions
 close: Close
 closed: Registration isn’t open yet
-register_info: The date, venue, and ticket details are still being arranged. The registration link will appear here once they’re confirmed.
+register_info: Venue and ticket details are still being arranged. The registration link will appear here once they’re confirmed.
 reg_open: Register for the conference
 reg_link: Continue to registration
 back: Back to program
-draft_footer: Proposed event · Working title
+draft_footer: Event details in preparation
 conduct_draft: Draft policy
 report: Reporting contact
 report_open: Send a private report to
@@ -72,6 +73,7 @@ guidance:
 cfp_pending: The proposal submission page is coming soon. You can prepare a draft now and submit it when the link is available.
 cfp: Submit a proposal
 deadline: Submission deadline
+cfp_opens: Submissions open
 draft_talk: Draft a talk
 tool_description: "Download a text file to save your proposal locally. Your draft stays on this device until you submit it separately."
 format: Format
@@ -85,4 +87,4 @@ faq:
   - ["What topics are welcome?", "We welcome talks about Python in practice, including web development, data, automation, testing, infrastructure, and the Python community. Make the Python connection clear in your abstract."]
   - ["Which language should I use?", "You can propose a session in Bahasa Indonesia or English. Write the abstract in the language you plan to present in."]
   - ["How do I submit my talk?", "Send your proposal through the event’s submission page when the call for speakers opens. The draft tool creates a local text file. Downloading it does not submit your proposal."]
-  - ["How can I report a concern?", "See the Code of Conduct for reporting options and how organizers will respond. At the event you can ask for a private conversation at the welcome desk."]
+  - ["How can I report a concern?", "See the Code of Conduct for reporting options and how organizers will respond. At the event you can ask a staff member for a private conversation."]

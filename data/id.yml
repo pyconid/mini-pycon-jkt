@@ -38,15 +38,16 @@ organizer: Penyelenggara
 sponsors: Sponsor
 support: Dukung acara
 support_text: Kami menyambut dukungan untuk tempat acara, konsumsi, dan aksesibilitas. Nama sponsor akan ditampilkan setelah dikonfirmasi.
+sponsor_contact: Tanyakan tentang sponsor
 contact: Hubungi panitia
 faq_title: Pertanyaan umum
 close: Tutup
 closed: Pendaftaran belum dibuka
-register_info: Tanggal, tempat, dan informasi tiket masih dalam persiapan. Tautan pendaftaran akan tampil di sini setelah semuanya dikonfirmasi.
+register_info: Tempat dan informasi tiket masih dalam persiapan. Tautan pendaftaran akan tampil di sini setelah semuanya dikonfirmasi.
 reg_open: Daftar konferensi
 reg_link: Lanjut ke pendaftaran
 back: Kembali ke program
-draft_footer: Rencana acara · Nama sementara
+draft_footer: Informasi acara dalam persiapan
 conduct_draft: Draf kode etik
 report: Kontak pelaporan
 report_open: Kirim laporan secara pribadi ke
@@ -72,6 +73,7 @@ guidance:
 cfp_pending: Halaman pengajuan materi sedang disiapkan. Kamu bisa menulis draf sekarang dan mengirimnya saat tautan tersedia.
 cfp: Ajukan materi
 deadline: Batas pengajuan
+cfp_opens: Pengajuan dibuka
 draft_talk: Tulis draf materi
 tool_description: "Unduh berkas teks untuk menyimpan usulan materimu. Draf ini tetap di perangkatmu sampai kamu mengirimkannya sendiri."
 format: Format
@@ -85,4 +87,4 @@ faq:
   - ["Topik apa yang bisa saya ajukan?", "Kami menyambut materi tentang Python untuk pengembangan web, data, otomasi, pengujian, infrastruktur, dan komunitas. Jelaskan kaitannya dengan Python di dalam abstrak."]
   - ["Bahasa apa yang bisa digunakan?", "Kamu bisa mengajukan sesi dalam bahasa Indonesia atau Inggris. Tulislah abstrak dalam bahasa yang akan kamu gunakan saat presentasi."]
   - ["Bagaimana cara mengirim materi?", "Kirim usulan melalui halaman pengajuan materi saat pendaftaran pembicara dibuka. Fitur draf hanya membuat berkas teks di perangkatmu. Mengunduh berkas tidak mengirim usulan."]
-  - ["Bagaimana cara melaporkan masalah?", "Baca Kode Etik untuk mengetahui cara melapor dan tindak lanjut dari panitia. Saat acara berlangsung, kamu bisa meminta percakapan pribadi di meja informasi."]
+  - ["Bagaimana cara melaporkan masalah?", "Baca Kode Etik untuk mengetahui cara melapor dan tindak lanjut dari panitia. Saat acara berlangsung, kamu bisa meminta percakapan pribadi kepada panitia."]

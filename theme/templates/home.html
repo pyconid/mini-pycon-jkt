@@ -6,7 +6,7 @@
       <span class="flag" aria-hidden="true"></span>
       <span>{{ ('Edisi ' ~ EVENT.year) if ind else (EVENT.year ~ ' edition') }}</span>
       <span class="sep"></span>
-      <span>{{ t.planning if EVENT.draft else EVENT.date[lang] }}</span>
+      <span>{{ EVENT.date[lang] or t.planning }}</span>
     </div>
     <h1>{{ EVENT.name }}<br><span>{{ EVENT.region }}<svg viewBox="0 0 320 25" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--gold)" d="M2 19Q94-7 302 5Q320 7 317 13Q314 18 291 16Q166 7 10 25Q-1 25 2 19"/></svg></span></h1>
     <div class="summary">{{ page.content|safe }}</div>
@@ -81,6 +81,7 @@
       </div>
       <div class="proposal-box">
         <div class="proposal-head"><span class="proposal-mark">{{ icon("mic") }}</span>{{ t.speaker_heading }}</div>
+        {% if EVENT.cfp_opens[lang] %}<p>{{ t.cfp_opens }} · <strong>{{ EVENT.cfp_opens[lang] }}</strong></p>{% endif %}
         {% if EVENT.cfp_deadline[lang] %}<p>{{ t.deadline }} · <strong>{{ EVENT.cfp_deadline[lang] }}</strong></p>{% endif %}
         {% if EVENT.cfp_url %}<a href="{{ EVENT.cfp_url }}" class="btn primary">{{ t.cfp }}</a>
         {% else %}<p>{{ t.cfp_pending }}</p>{% endif %}
@@ -99,7 +100,8 @@
   <h2>{{ t.sponsors if EVENT.sponsors else t.support }}</h2>
   {% if EVENT.sponsors %}{% for sponsor in EVENT.sponsors %}<a class="textlink" href="{{ sponsor.url }}">{{ sponsor.name }}</a>{% endfor %}
   {% else %}<p>{{ t.support_text }}</p>{% endif %}
-  {% if EVENT.contact_email %}<a class="btn white small" href="mailto:{{ EVENT.contact_email }}">{{ t.contact }}</a>{% endif %}
+  {% if EVENT.sponsor_email %}<a class="btn white small" href="mailto:{{ EVENT.sponsor_email }}">{{ t.sponsor_contact }}</a>
+  {% elif EVENT.contact_email %}<a class="btn white small" href="mailto:{{ EVENT.contact_email }}">{{ t.contact }}</a>{% endif %}
 </section>
 <section id="venue">
   <div class="wrap split">
@@ -109,7 +111,7 @@
       {% if EVENT.maps_url %}<a class="btn white small" href="{{ EVENT.maps_url }}">{{ t.map }}</a>{% endif %}
     </div>
     <dl>
-      <div><dt>{{ icon('location') }} {{ t.city }}</dt><dd>{{ EVENT.region }}</dd></div>
+      <div><dt>{{ icon('location') }} {{ t.city }}</dt><dd>{{ EVENT.city[lang] }}</dd></div>
       <div><dt>{{ icon('calendar') }} {{ t.dates }}</dt><dd>{{ EVENT.date[lang] or t.pending }}</dd></div>
       <div><dt>{{ icon('location') }} {{ t.location }}</dt><dd>{{ EVENT.venue[lang] or t.pending }}</dd></div>
       {% if EVENT.registration_url or EVENT.show_program %}<div><dt>{{ icon('ticket') }} {{ t.register }}</dt><dd><button data-open="register" class="textlink">{{ t.reg_open if EVENT.registration_url else t.closed }}</button></dd></div>{% endif %}

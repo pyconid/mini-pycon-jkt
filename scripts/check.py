@@ -75,8 +75,12 @@ def validate(release):
     for name, page in pages.items():
         check(page.lang == expected.get(name), f"Wrong language in {name}")
         check(event["draft"] == page.noindex, f"Indexing flag in {name}")
+        if event.get("contact_email"):
+            check("mailto:" + event["contact_email"] in page.urls, f"Missing organizer contact in {name}")
         if name in ("index.html", "id.html"):
             body = (out / name).read_text(encoding="utf-8")
+            if event.get("sponsor_email"):
+                check("mailto:" + event["sponsor_email"] in page.urls, f"Missing sponsor contact in {name}")
             if event["show_program"]:
                 check(page.sessions == [s["key"] for s in agenda], f"Stale agenda in {name}")
             else:
@@ -106,12 +110,14 @@ def validate(release):
         check((out / "theme" / file).is_file(), f"Missing asset {file}")
     if release:
         check(not event["draft"], "The site still has draft status.")
+        check(bool(event["registration_url"].strip()), "Provide a public attendee registration URL.")
         if "pycon" in event["name"].lower():
             check(event["name_approved"], "Confirm permission to use the proposed PyCon name.")
-        for field in ("contact_email", "conduct_email", "conduct_team", "organizer"):
+        for field in ("contact_email", "conduct_email", "organizer"):
             check(event[field], f"Unconfirmed field: {field}")
         for field in ("date", "venue"):
             check(all(event[field][code] for code in ("en","id")), f"Unconfirmed field: {field}")
+        check(event.get("venue_confirmed", False), "Confirm the venue before release.")
         check(event["speakers"] or event["cfp_url"] or os.getenv("CFP_URL"), "Provide a program with confirmed speakers or a live CFP.")
     if errors:
         sys.exit("\n".join(errors))

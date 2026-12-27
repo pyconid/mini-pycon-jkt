@@ -2,7 +2,7 @@
 
 Static bilingual website (English and Bahasa Indonesia) for **Mini PyCon Jakarta**, built with [Pelican](https://getpelican.com/), structured YAML data, and Markdown—requiring no backend or database. It features a custom Betawi-inspired theme, Call for Speakers guidance with an offline local proposal drafter, Code of Conduct pages, automated HTML/asset validation, and static deployment via GitHub Pages (GitHub Actions) or Docker.
 
-> **Current status (draft):** Working edition `2027` in Call for Speakers mode, showing **Lightning Talk** (7 minutes), **Short Talk** (15 minutes), and **Regular Talk** (30 minutes) in both languages. Talk durations, submission deadline, program, attendee registration, and incident mailbox are not yet live and should be confirmed before launch.
+> **2027 event:** Mini PyCon Jakarta is scheduled for **10 July 2027**, with **Jakarta Future Community Space** as the planned venue. The [call for speakers](https://sessionize.com/mini-pyconid-jakarta-2027/) runs from **8 March to 22 May 2027**. The program and attendee registration are not yet available; the event site remains in draft until outstanding details are confirmed.
 
 ## Run the application
 
@@ -70,10 +70,10 @@ Check the connection with `codex mcp list` or `/mcp` inside Codex. The ChatGPT d
     "servers": {
       "penpot": {
         "type": "remote",
-        "url": "http://localhost:4401/mcp"
-      }
-    }
-  }
+        "url": "http://localhost:4401/mcp",
+      },
+    },
+  },
 }
 ```
 
@@ -84,7 +84,7 @@ Alternatively, run `opencode mcp add penpot --url http://localhost:4401/mcp`, th
 ```yaml
 - insert:
     - id: penpot-mcp
-      name: '@deepseek-ai/dsh-mcp-client'
+      name: "@deepseek-ai/dsh-mcp-client"
       config:
         serverName: penpot
         transport: streamable-http
@@ -134,49 +134,49 @@ cd ../jakarta-site
 ## Connect the call for speakers
 
 1. Host or configure your external proposal submission form separately. Its runtime, database, email settings, and secrets belong outside this static website.
-2. Confirm the session types (**Lightning Talk**, **Short Talk**, and **Regular Talk**), durations, opening and closing times, and accepted languages. If the confirmed durations differ from the draft cards, update both `data/en.yml` and `data/id.yml`.
+2. The confirmed formats are **Lightning Talk** (3 minutes), **Short Talk** (10 minutes), and **Regular Talk** (25 minutes). If these change, update both `data/en.yml` and `data/id.yml`; confirm the opening and closing times and accepted languages before submissions open.
 3. Copy the public submission URL into `cfp_url` in `data/event.yml`, or supply `CFP_URL` to the build (the environment variable overrides the file). Use a public HTTPS link without query tokens, fragments, or credentials.
-4. Set `cfp_deadline` in both languages when confirmed. Rebuild the site with `make check` and check the link as a signed-out visitor. Remove the link after closing submissions and update the status copy.
+4. Update `cfp_opens` and `cfp_deadline` in both languages if the dates change. Rebuild the site with `make check` and check the link as a signed-out visitor. Remove the link after closing submissions and update the status copy.
 
 With no URL, visitors can download a draft text file locally. Nothing is submitted. With a URL, the header and Call for Speakers section link to the public submission page. Speakers copy their saved text into that page and submit it there. The static site never collects proposal data.
 
 ## Edit the website
 
-| Path | Purpose |
-|---|---|
-| data/event.yml | City, dates, venue, links, contacts, confirmed sponsors and speakers |
+| Path                        | Purpose                                                                        |
+| --------------------------- | ------------------------------------------------------------------------------ |
+| data/event.yml              | City, dates, venue, links, contacts, confirmed sponsors and speakers           |
 | data/en.yml and data/id.yml | Interface, talk formats, durations and descriptions, speaker guidance, and FAQ |
-| content/pages | English and Indonesian introductions and Code of Conduct |
-| data/program.yml | Unpublished single-track example for later use |
-| theme/templates | Pelican templates for the homepage, policy, navigation and icons |
-| theme/static | Plus Jakarta Sans, mascot, styles and scripts |
+| content/pages               | English and Indonesian introductions and Code of Conduct                       |
+| data/program.yml            | Unpublished single-track example for later use                                 |
+| theme/templates             | Pelican templates for the homepage, policy, navigation and icons               |
+| theme/static                | Plus Jakarta Sans, mascot, styles and scripts                                  |
 
-The `show_program: false` setting removes the agenda from the generated HTML. The source example is private planning material. Before setting it to true, replace the sample agenda, update the homepage invitation and FAQ, and add confirmed speaker profiles. Set `registration_url` only when attendance registration is available. This setting is separate from the speaker call. The sponsor band below the call for speakers shows the support message until `sponsors` contains confirmed entries.
+The `show_program: false` setting removes the agenda from the generated HTML. The source example is private planning material. Before setting it to true, replace the sample agenda, update the homepage invitation and FAQ, and add confirmed speaker profiles. Set `registration_url` only when attendance registration is available. This setting is separate from the speaker call. The sponsor band below the call for speakers shows the support message until `sponsors` contains confirmed entries, and uses `sponsor_email` for sponsorship inquiries.
 
 ## Before launch
 
 - Confirm event branding, including permission for a new [PyCon name](https://www.python.org/psf/trademarks/pycon/). The name_approved field is a record of your confirmation and does not request approval.
-- Review event details, talk durations, and translations. Confirm an organizer, a monitored reporting channel, alternative contact, and on-site arrangements. The two draft policies credit the [PyCon ID 2026 Code of Conduct](https://2026.pycon.id/code-of-conduct) and carry its CC BY 3.0 license. No third-party response team has been assigned.
-- Review the draft labels and set draft to false when ready. Noindex alone does not restrict access. Run `make release-check` to check for missing fields. This optional editorial checklist does not guarantee grant eligibility.
+- Review event details and translations. Confirm the venue and set `venue_confirmed: true` once it is secured. Confirm an organizer and ensure the reporting email is monitored, staff can receive reports, and conflicts of interest can be handled. A public response-team listing in `conduct_team` is optional. The two draft policies credit the [PyCon ID 2026 Code of Conduct](https://2026.pycon.id/code-of-conduct) and carry its CC BY 3.0 license.
+- Review the draft labels and set draft to false when ready. Noindex alone does not restrict access. Run `make release-check` to check for missing fields, including an attendee registration URL. This optional editorial checklist does not guarantee grant eligibility.
 - For the [PSF conference grant](https://www.python.org/psf/grants/), prepare an attendance estimate, an itemized budget, sponsor information, any previous reports, a public call for proposals or schedule, a registration page, and a published incident-reporting route.
 
 ## GitHub Actions and GitHub Pages
 
 The workflow in `.github/workflows/pages.yml` builds the English and Indonesian site with Python 3.12, runs `make check`, and checks the JavaScript syntax. Each successful build saves the contents of `dist/` as the **mini-pycon-jakarta** artifact for seven days.
 
-| Trigger | Result |
-|---|---|
-| Pull request, non-`main` branch push, or manual run on another branch | Build and test only. Never deploys. |
-| Push to `main` | Build, test, and deploy `dist/` to GitHub Pages. |
-| Manual run (`workflow_dispatch`) on `main` | Build, test, and deploy `dist/` to GitHub Pages. |
+| Trigger                                                               | Result                                           |
+| --------------------------------------------------------------------- | ------------------------------------------------ |
+| Pull request, non-`main` branch push, or manual run on another branch | Build and test only. Never deploys.              |
+| Push to `main`                                                        | Build, test, and deploy `dist/` to GitHub Pages. |
+| Manual run (`workflow_dispatch`) on `main`                            | Build, test, and deploy `dist/` to GitHub Pages. |
 
 ### Set up the first deployment
 
 1. Push the repository to GitHub, including `.github/workflows/pages.yml`, with `main` as the default branch. Note that GitHub Pages on a **private** repository requires a paid GitHub plan, and published Pages sites are publicly accessible unless access control is configured on GitHub Enterprise Cloud.
 2. In GitHub **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
 3. Push to `main` or run **Actions → Pelican and GitHub Pages → Run workflow** on `main`. Once complete, the live site URL appears in the workflow run under the `github-pages` environment. Every push to `main` publishes automatically, even while `draft: true` (the `draft` flag controls page labels and `noindex,nofollow` only, not access control; `make release-check` is optional).
-4. *(Optional)* To use a custom domain, add your DNS records and configure the domain with **Enforce HTTPS** in **Settings → Pages**. Because all page and asset links are relative, the site works both under a repository subpath (for example, `https://pyconid.github.io/mini-pycon-jkt/`) and on a custom domain.
-5. *(Optional)* Set the Actions repository variable `CFP_URL` to override `cfp_url` in `data/event.yml` (see [Connect the call for speakers](#connect-the-call-for-speakers)). Leave it unset to use `data/event.yml`.
+4. _(Optional)_ To use a custom domain, add your DNS records and configure the domain with **Enforce HTTPS** in **Settings → Pages**. Because all page and asset links are relative, the site works both under a repository subpath (for example, `https://pyconid.github.io/mini-pycon-jkt/`) and on a custom domain.
+5. _(Optional)_ Set the Actions repository variable `CFP_URL` to override `cfp_url` in `data/event.yml` (see [Connect the call for speakers](#connect-the-call-for-speakers)). Leave it unset to use `data/event.yml`.
 
 Only the checked `dist/` output is uploaded to the Pages artifact and deployed by the `deploy` job, which is the only job granted `pages: write` and `id-token: write`. Deployments target the `github-pages` environment and run sequentially (`cancel-in-progress: false`). The repository source, unpublished program data, and Python environment stay out of the deployment.
 
