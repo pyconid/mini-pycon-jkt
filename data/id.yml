@@ -4,16 +4,18 @@ main_navigation: Navigasi utama
 language: Bahasa
 conduct: Kode Etik
 register: Pendaftaran
+register_login: Daftar / Masuk
 planning: Dalam persiapan
 hero_button: Lihat program
 info: Info acara
-alt: Sanca batik hijau keemasan berkacamata tersenyum di depan laptop, dengan latar Monas dan gedung-gedung Jakarta.
+alt: Emblem Mini PyCon ID Jakarta bergambar ular sanca emas, siluet Monas dengan lidah api emas, dan prompt Python (>>>) di atas lencana hijau.
 program: Program konferensi
 draft_agenda: Rancangan jadwal
 zone: Semua waktu dalam
 filters: Pilih jenis sesi
-categories: {all: Semua sesi, talk: Paparan, community: Komunitas, saved: Tersimpan}
-labels: {talk: Paparan, community: Komunitas, break: Rehat}
+categories:
+  { all: Semua sesi, talk: Paparan, community: Komunitas, saved: Tersimpan }
+labels: { talk: Paparan, community: Komunitas, break: Rehat }
 save: Simpan sesi
 remove: Hapus dari daftar
 empty: Pilih ikon penanda di samping sesi untuk menyimpannya di perangkat ini.
@@ -42,19 +44,19 @@ sponsor_contact: Tanyakan tentang sponsor
 contact: Hubungi panitia
 faq_title: Pertanyaan umum
 close: Tutup
-closed: Pendaftaran belum dibuka
+closed: Pendaftaran segera hadir
 register_info: Tempat dan informasi tiket masih dalam persiapan. Tautan pendaftaran akan tampil di sini setelah semuanya dikonfirmasi.
 reg_open: Daftar konferensi
 reg_link: Lanjut ke pendaftaran
 back: Kembali ke program
 draft_footer: Informasi acara dalam persiapan
-conduct_draft: Draf kode etik
 report: Kontak pelaporan
 report_open: Kirim laporan secara pribadi ke
 report_pending: Panitia sedang menyiapkan alamat khusus untuk menerima laporan. Alamat ini akan tersedia di sini sebelum pendaftaran dibuka.
 report_team: Tim penanganan insiden
 description: "Panggilan pembicara Mini PyCon Jakarta. Pilih format dan siapkan usulan materi Python kamu."
-links: {program: Program, speakers: Panduan pembicara, venue: Lokasi, faq: FAQ}
+links:
+  { program: Program, speakers: Panduan pembicara, venue: Lokasi, faq: FAQ }
 propose: Tulis draf
 speaker_heading: Panggilan pembicara
 speaker_text: "Ceritakan apa yang kamu coba, bagaimana hasilnya, dan apa yang bisa diterapkan oleh pengguna Python lainnya."
@@ -62,9 +64,21 @@ speaker_guide: Isi usulan
 formats_heading: Format sesi
 languages: Bahasa Indonesia atau Inggris
 formats:
-  - [Lightning Talk, "3 menit", "Bagikan satu kiat Python yang bisa langsung dicoba peserta. Tunjukkan cara pintas atau sebaris kode yang hasilnya mengejutkan."]
-  - [Short Talk, "10 menit", "Jelaskan satu contoh sederhana dengan Python. Tunjukkan masalahnya, cara kamu mengatasinya, dan pelajaran yang kamu dapat."]
-  - [Regular Talk, "25 menit", "Bahas proyek Python secara mendalam. Ceritakan keputusan yang kamu ambil, pertimbangannya, dan dampaknya."]
+  - [
+      Lightning Talk,
+      "3 menit",
+      "Bagikan satu kiat Python yang bisa langsung dicoba peserta. Tunjukkan cara pintas atau sebaris kode yang hasilnya mengejutkan.",
+    ]
+  - [
+      Short Talk,
+      "10 menit",
+      "Jelaskan satu contoh sederhana dengan Python. Tunjukkan masalahnya, cara kamu mengatasinya, dan pelajaran yang kamu dapat.",
+    ]
+  - [
+      Regular Talk,
+      "25 menit",
+      "Bahas proyek Python secara mendalam. Ceritakan keputusan yang kamu ambil, pertimbangannya, dan dampaknya.",
+    ]
 proposal_heading: Siapkan usulanmu
 guidance:
   - "Beri judul yang spesifik dan pilih format sesi."
@@ -81,10 +95,27 @@ abstract: Abstrak dan hasil pembelajaran
 audience: Sasaran peserta dan prasyarat
 outline: Garis besar materi
 bio: Profil singkat pembicara
+required: (wajib)
+optional: (opsional)
 city: Kota
 faq:
-  - ["Bolehkah saya menjadi pembicara untuk pertama kali?", "Tentu. Mulailah dengan contoh dari pengalaman sendiri. Ceritakan masalah yang kamu hadapi, cara mengatasinya, dan apa yang sekarang akan kamu lakukan secara berbeda."]
-  - ["Topik apa yang bisa saya ajukan?", "Kami menyambut materi tentang Python untuk pengembangan web, data, otomasi, pengujian, infrastruktur, dan komunitas. Jelaskan kaitannya dengan Python di dalam abstrak."]
-  - ["Bahasa apa yang bisa digunakan?", "Kamu bisa mengajukan sesi dalam bahasa Indonesia atau Inggris. Tulislah abstrak dalam bahasa yang akan kamu gunakan saat presentasi."]
-  - ["Bagaimana cara mengirim materi?", "Kirim usulan melalui halaman pengajuan materi saat pendaftaran pembicara dibuka. Fitur draf hanya membuat berkas teks di perangkatmu. Mengunduh berkas tidak mengirim usulan."]
-  - ["Bagaimana cara melaporkan masalah?", "Baca Kode Etik untuk mengetahui cara melapor dan tindak lanjut dari panitia. Saat acara berlangsung, kamu bisa meminta percakapan pribadi kepada panitia."]
+  - [
+      "Bolehkah saya menjadi pembicara untuk pertama kali?",
+      "Tentu. Mulailah dengan contoh dari pengalaman sendiri. Ceritakan masalah yang kamu hadapi, cara mengatasinya, dan apa yang sekarang akan kamu lakukan secara berbeda.",
+    ]
+  - [
+      "Topik apa yang bisa saya ajukan?",
+      "Kami menyambut materi tentang Python untuk pengembangan web, data, otomasi, pengujian, infrastruktur, dan komunitas. Jelaskan kaitannya dengan Python di dalam abstrak.",
+    ]
+  - [
+      "Bahasa apa yang bisa digunakan?",
+      "Kamu bisa mengajukan sesi dalam bahasa Indonesia atau Inggris. Tulislah abstrak dalam bahasa yang akan kamu gunakan saat presentasi.",
+    ]
+  - [
+      "Bagaimana cara mengirim materi?",
+      "Kirim usulan melalui halaman pengajuan materi saat pendaftaran pembicara dibuka. Fitur draf hanya membuat berkas teks di perangkatmu. Mengunduh berkas tidak mengirim usulan.",
+    ]
+  - [
+      "Bagaimana cara melaporkan masalah?",
+      "Baca Kode Etik untuk mengetahui cara melapor dan tindak lanjut dari panitia. Saat acara berlangsung, kamu bisa meminta percakapan pribadi kepada panitia.",
+    ]

@@ -10,7 +10,7 @@ registration_url: ""
 cfp_url: "https://sessionize.com/mini-pyconid-jakarta-2027/"
 cfp_opens: { en: "8 March 2027", id: "8 Maret 2027" }
 cfp_deadline: { en: "22 May 2027", id: "22 Mei 2027" }
-contact_name: "Adi Ginting"
+contact_name: ""
 contact_email: "adipginting@python.or.id"
 sponsor_email: "pycon-sponsor@python.or.id"
 conduct_email: "pycon-coc@python.or.id"
